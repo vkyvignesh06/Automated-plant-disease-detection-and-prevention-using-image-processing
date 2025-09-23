@@ -2,7 +2,7 @@ import os
 import cv2
 import numpy as np
 from PIL import Image
-from flask import Flask, render_template, request, jsonify, url_for
+from flask import Flask, render_template, request, jsonify, url_for, send_from_directory
 from werkzeug.utils import secure_filename
 import pickle
 from datetime import datetime
@@ -206,7 +206,7 @@ def upload_file():
                 'disease': disease,
                 'confidence': round(confidence * 100, 1),
                 'disease_info': disease_info,
-                'image_url': url_for('static', filename=f'../uploads/{filename}')
+                'image_url': url_for('uploaded_file', filename=filename)
             }
             
             return jsonify(result)
@@ -216,6 +216,11 @@ def upload_file():
     except Exception as e:
         print(f"Upload error: {e}")
         return jsonify({'error': 'An error occurred during file processing'}), 500
+
+@app.route('/uploads/<filename>')
+def uploaded_file(filename):
+    """Serve uploaded files"""
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 @app.route('/result')
 def result():
