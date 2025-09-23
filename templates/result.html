@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌱 Plant Disease Analysis Results</h1>
+            <a href="{{ url_for('index') }}" class="back-link">← Back to Analysis</a>
+        </header>
+
+        <main class="main-content">
+            <div class="results-section">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>🔬 Detailed Analysis Report</h2>
+                    </div>
+                    
+                    <div class="result-content">
+                        <div class="result-image">
+                            <img id="plantImage" src="" alt="Analyzed plant">
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="disease-info">
+                                <h3 id="diseaseName">Disease Detection</h3>
+                                <div class="confidence-meter">
+                                    <label>Confidence Level:</label>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" id="confidenceFill"></div>
+                                    </div>
+                                    <span class="confidence-text" id="confidenceText">0%</span>
+                                </div>
+                                <p class="disease-description" id="diseaseDescription">
+                                    Analysis description will appear here...
+                                </p>
+                            </div>
+                            
+                            <div class="recommendations">
+                                <div class="prevention-section">
+                                    <h4>🛡️ Prevention Guidelines</h4>
+                                    <ul id="preventionList">
+                                        <li>Prevention tips will be listed here...</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="treatment-section">
+                                    <h4>💊 Treatment Recommendations</h4>
+                                    <ul id="treatmentList">
+                                        <li>Treatment recommendations will be listed here...</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button class="new-analysis-btn" onclick="window.location.href='{{ url_for('index') }}'">
+                            🔄 Analyze Another Plant
+                        </button>
+                        <button class="print-btn" onclick="window.print()">
+                            🖨️ Print Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>🌿 Plant Disease Detection System</p>
+                <p class="footer-note">For educational purposes. Please consult agricultural experts for professional advice.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Load results from URL parameters or localStorage
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const storedResults = localStorage.getItem('plantAnalysisResults');
+            
+            if (storedResults) {
+                const results = JSON.parse(storedResults);
+                displayResults(results);
+            } else if (urlParams.has('disease')) {
+                // Fallback: construct results from URL parameters
+                const results = {
+                    disease_info: {
+                        name: urlParams.get('disease') || 'Unknown',
+                        description: urlParams.get('description') || 'No description available'
+                    },
+                    confidence: parseFloat(urlParams.get('confidence')) || 0,
+                    image_url: urlParams.get('image_url') || ''
+                };
+                displayResults(results);
+            } else {
+                // No results found, redirect to main page
+                window.location.href = '{{ url_for("index") }}';
+            }
+        });
+
+        function displayResults(results) {
+            if (!results) return;
+            
+            document.getElementById('diseaseName').textContent = results.disease_info.name;
+            document.getElementById('diseaseDescription').textContent = results.disease_info.description;
+            document.getElementById('confidenceText').textContent = results.confidence + '%';
+            
+            // Set confidence bar width
+            const confidenceFill = document.getElementById('confidenceFill');
+            confidenceFill.style.width = results.confidence + '%';
+            
+            // Set confidence bar color based on confidence level
+            if (results.confidence >= 80) {
+                confidenceFill.className = 'confidence-fill high';
+            } else if (results.confidence >= 60) {
+                confidenceFill.className = 'confidence-fill medium';
+            } else {
+                confidenceFill.className = 'confidence-fill low';
+            }
+            
+            // Display plant image
+            if (results.image_url) {
+                document.getElementById('plantImage').src = results.image_url;
+            }
+            
+            // Display prevention tips
+            const preventionList = document.getElementById('preventionList');
+            preventionList.innerHTML = '';
+            if (results.disease_info.prevention) {
+                results.disease_info.prevention.forEach(tip => {
+                    const li = document.createElement('li');
+                    li.textContent = tip;
+                    preventionList.appendChild(li);
+                });
+            }
+            
+            // Display treatment recommendations
+            const treatmentList = document.getElementById('treatmentList');
+            treatmentList.innerHTML = '';
+            if (results.disease_info.treatment) {
+                results.disease_info.treatment.forEach(treatment => {
+                    const li = document.createElement('li');
+                    li.textContent = treatment;
+                    treatmentList.appendChild(li);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

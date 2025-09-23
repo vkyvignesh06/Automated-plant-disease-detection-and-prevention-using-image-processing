@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌱 Plant Disease Detection</h1>
+            <p class="subtitle">Upload a photo of your plant to detect diseases and get prevention recommendations</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📷</div>
+                        <h3>Drop your plant image here</h3>
+                        <p>or click to browse files</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <button class="browse-btn" onclick="document.getElementById('fileInput').click()">
+                            Choose Image
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-preview">
+                        <img id="previewImage" src="" alt="Preview">
+                    </div>
+                    <div class="file-details">
+                        <p class="file-name" id="fileName"></p>
+                        <p class="file-size" id="fileSize"></p>
+                        <button class="analyze-btn" id="analyzeBtn">
+                            🔍 Analyze Plant
+                        </button>
+                        <button class="cancel-btn" id="cancelBtn">
+                            ❌ Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Analyzing your plant image...</p>
+                <p class="loading-subtext">This may take a few moments</p>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>🔬 Analysis Results</h2>
+                    </div>
+                    
+                    <div class="result-content">
+                        <div class="result-image">
+                            <img id="resultImage" src="" alt="Analyzed plant">
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="disease-info">
+                                <h3 id="diseaseName">Disease Name</h3>
+                                <div class="confidence-meter">
+                                    <label>Confidence Level:</label>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" id="confidenceFill"></div>
+                                    </div>
+                                    <span class="confidence-text" id="confidenceText">0%</span>
+                                </div>
+                                <p class="disease-description" id="diseaseDescription"></p>
+                            </div>
+                            
+                            <div class="recommendations">
+                                <div class="prevention-section">
+                                    <h4>🛡️ Prevention Tips</h4>
+                                    <ul id="preventionList"></ul>
+                                </div>
+                                
+                                <div class="treatment-section">
+                                    <h4>💊 Treatment Recommendations</h4>
+                                    <ul id="treatmentList"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button class="new-analysis-btn" onclick="resetForm()">
+                            🔄 Analyze Another Plant
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Analysis Error</h3>
+                    <p id="errorMessage">Something went wrong during the analysis.</p>
+                    <button class="retry-btn" onclick="resetForm()">Try Again</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>🌿 Plant Disease Detection System</p>
+                <p class="footer-note">For educational purposes. Please consult agricultural experts for professional advice.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
